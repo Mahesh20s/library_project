@@ -1,0 +1,8 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h1>Library Dashboard</h1>
+<div class="card">Books<br><h2>{{ total_books }}</h2></div>
+<div class="card">Members<br><h2>{{ total_members }}</h2></div>
+<div class="card">Currently Borrowed<br><h2>{{ books_borrowed }}</h2></div>
+<div class="card">Unpaid Fines<br><h2>{{ unpaid_fines }}</h2></div>
+{% endblock %}

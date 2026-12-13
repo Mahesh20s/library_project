@@ -1,0 +1,25 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h1>Borrowed Books</h1>
+<p><a href="{% url 'borrow_book' %}">+ Issue a Book</a></p>
+<table>
+    <tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Due</th><th>Status</th></tr>
+    {% for borrow in borrows %}
+    <tr>
+        <td>{{ borrow.book.title }}</td>
+        <td>{{ borrow.member.name }}</td>
+        <td>{{ borrow.borrow_date }}</td>
+        <td>{{ borrow.due_date }}</td>
+        <td>
+            {% if borrow.is_returned %}
+                Returned on {{ borrow.return_date }}
+            {% else %}
+                <a href="{% url 'return_book' borrow.pk %}">Return</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Nothing borrowed yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h1>Return "{{ borrow.book.title }}"?</h1>
+<p>Borrowed by {{ borrow.member.name }}. Due date: {{ borrow.due_date }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Return</button>
+    <a href="{% url 'borrow_list' %}">Cancel</a>
+</form>
+{% endblock %}

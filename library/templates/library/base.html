@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 15px; }
+        nav a { margin-right: 15px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .msg { padding: 8px; margin: 10px 0; background: #eef; }
+        .errorlist { color: red; }
+        .card { display: inline-block; border: 1px solid #ccc; padding: 15px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'book_list' %}">Books</a>
+        <a href="{% url 'cbv_book_list' %}">Books (CBV)</a>
+        <a href="{% url 'member_list' %}">Members</a>
+        <a href="{% url 'borrow_list' %}">Borrows</a>
+        <a href="{% url 'fine_list' %}">Fines</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+    <hr>
+
+    {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

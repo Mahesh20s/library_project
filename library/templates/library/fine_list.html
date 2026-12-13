@@ -1,0 +1,26 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h1>Fines</h1>
+<table>
+    <tr><th>Member</th><th>Book</th><th>Amount</th><th>Status</th></tr>
+    {% for fine in fines %}
+    <tr>
+        <td>{{ fine.borrow.member.name }}</td>
+        <td>{{ fine.borrow.book.title }}</td>
+        <td>Rs. {{ fine.amount }}</td>
+        <td>
+            {% if fine.is_paid %}
+                Paid
+            {% else %}
+                <form method="post" action="{% url 'fine_pay' fine.pk %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Mark as Paid</button>
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No fines.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

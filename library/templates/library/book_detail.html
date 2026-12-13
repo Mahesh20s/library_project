@@ -1,0 +1,26 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+<p>Author: {{ book.author.name }}</p>
+<p>Category: {{ book.category.name }}</p>
+<p>Publisher: {{ book.publisher.name|default:"-" }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+<p>Copies available: {{ book.available_copies }} / {{ book.total_copies }}</p>
+<p>Average rating: {% if average_rating %}{{ average_rating|floatformat:1 }} / 5{% else %}No reviews yet{% endif %}</p>
+<a href="{% url 'book_update' book.pk %}">Edit</a> |
+<a href="{% url 'book_delete' book.pk %}">Delete</a>
+
+<h2>Reviews</h2>
+{% for review in reviews %}
+    <p><b>{{ review.member.name }}</b> - {{ review.rating }}/5<br>{{ review.comment }}</p>
+{% empty %}
+    <p>No reviews yet.</p>
+{% endfor %}
+
+<h3>Add a Review</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Review</button>
+</form>
+{% endblock %}

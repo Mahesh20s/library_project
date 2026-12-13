@@ -1,0 +1,12 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+<p>Author: {{ book.author.name }}</p>
+<p>Category: {{ book.category.name }}</p>
+<p>Publisher: {{ book.publisher.name|default:"-" }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+<p>Copies available: {{ book.available_copies }} / {{ book.total_copies }}</p>
+<a href="{% url 'cbv_book_update' book.pk %}">Edit</a> |
+<a href="{% url 'cbv_book_delete' book.pk %}">Delete</a> |
+<a href="{% url 'cbv_book_list' %}">Back to list</a>
+{% endblock %}
